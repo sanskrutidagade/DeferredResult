@@ -19,7 +19,9 @@ import java.util.concurrent.ThreadLocalRandom;
                 return ResponseEntity.ok("Lazy: here it is... finally");
             }
             if (mood==2) return ResponseEntity.status(500).body("Angry: not today");
-
+            if (mood <= 0 || mood > 3) {
+                return ResponseEntity.badRequest().body("Mood should be between 0 and 3");
+            }
             return ResponseEntity.status(404).body("Confused");
         }
     }
